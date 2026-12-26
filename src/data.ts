@@ -11,6 +11,9 @@ export const LINKS = {
   email: 'reservations@eightysixdining.com',
 }
 
+// Portrait in the Story section. Leave empty to show the placeholder; set to e.g. '/site/ewan-new.webp' when the new photo is in public/site.
+export const PORTRAIT = ''
+
 export type Episode = { n: number; dessert: string; pairing: string; release: string }
 
 // Release dates follow the Odd-but-works planner (first post Mon 11 Jan 2027).

@@ -6,7 +6,7 @@ import { Header } from '@/components/Header'
 import { SoonCursor } from '@/components/SoonCursor'
 import { TermsModal } from '@/components/TermsModal'
 import { EmailLink } from '@/components/EmailLink'
-import { EPISODES, LINKS, MENU, SEATINGS, isReleased, navEpisodes } from '@/data'
+import { EPISODES, LINKS, MENU, PORTRAIT, SEATINGS, isReleased, navEpisodes } from '@/data'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -345,7 +345,14 @@ function Story() {
     <section ref={root} id="story" data-title="Story" className="bg-[var(--night)] px-4 pb-[10vh] text-[var(--paper)] md:px-5">
       <div className="grid grid-cols-1 gap-10 border-t border-white/15 pt-10 md:grid-cols-[1fr_1fr] md:gap-5">
         <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:h-[78vh]">
-          <img src="/site/ewan.webp" alt="Ewan in the eightysix kitchen" loading="lazy" className="sy-img photo absolute inset-0 h-[120%] w-full object-cover" />
+          {PORTRAIT ? (
+            <img src={PORTRAIT} alt="Ewan in the eightysix kitchen" loading="lazy" className="sy-img photo absolute inset-0 h-[120%] w-full object-cover" />
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-white/15 bg-white/[.04]">
+              <img src="/site/mark-white.png" alt="" className="w-[44px] opacity-25" />
+              <span className="t-ui opacity-40">Portrait</span>
+            </div>
+          )}
         </div>
         <div className="flex flex-col justify-between gap-14">
           <div>
